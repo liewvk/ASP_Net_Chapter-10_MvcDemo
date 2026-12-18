@@ -1,0 +1,19 @@
+﻿@model MvcDemo.Models.Product
+@{
+    ViewData["Title"] = "Product Details";
+}
+<h1>@Model.Name</h1>
+<p>Price: RM @Model.Price.ToString("F2")</p>
+@if (Model.Stock > 0)
+{
+    <p class="text-success">
+        In stock: @Model.Stock
+    </p>
+}
+else
+{
+    <p class="text-danger">Out of stock</p>
+}
+<a asp-action="Index" class="btn btn-secondary">
+    Back to Catalogue
+</a>
